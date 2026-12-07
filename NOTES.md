@@ -1,0 +1,6 @@
+# Extraction Notes (7 Dec)
+
+- In `inspect_pdf.py`, when the script extracted the raw text without using the `find_tables()` function, the table clearly broke down and the output became unreadable. Each value loses its row and column, so the chatbot may not be able to find or locate the answer. The `find_tables()` function does the heavy lifting by properly separating the table's rows and columns, which makes it readable.
+- On page 47 too, the table structure breaks without `find_tables()`. However, even the output from `find_tables()` is messy: long cells wrap onto extra rows and some words are split (e.g. "neigh-" / "bours"). It is much more readable than before, but it needs some data cleaning before I can use it.
+- The code still can't properly read figures. It is unable to capture the decision tree on page 33 because the arrows are not visible in the raw extraction. The labels come out, but not the connections between them.
+- Formulas and equations are also slightly affected by raw extraction. Simple inline formulas tend to survive (e.g. `40 + 210 − 30 = 220`), but fractions such as the sigmoid (p. 20) and Bayes' theorem (p. 11) lose their structure, because the numerator and denominator end up on separate lines.
