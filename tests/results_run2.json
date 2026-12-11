@@ -1,0 +1,819 @@
+[
+  {
+    "id": "T1",
+    "category": "text",
+    "question": "What is the difference between a parameter and a hyperparameter?",
+    "expected": "A parameter is learned automatically from the training data (e.g. weights, split points). A hyperparameter is chosen by the practitioner before training (e.g. k, tree depth, penalty strength) and is picked using validation data, never test data.",
+    "must_include": [
+      [
+        "learn"
+      ],
+      [
+        "before training",
+        "chosen by the practitioner",
+        "set before"
+      ]
+    ],
+    "pages": [
+      8
+    ],
+    "answer": "A parameter is an internal setting of a model whose value is learned automatically from the training data, such as the weights of a linear model. A hyperparameter is a setting chosen by the practitioner before training begins that controls the learning process or the flexibility of the model, for example the number of neighbours or tree depth.",
+    "sources": [
+      {
+        "section": "1.6 Parameters and Hyperparameters",
+        "page": 8,
+        "type": "text",
+        "label": ""
+      }
+    ],
+    "passed": true,
+    "reason": "ok",
+    "seconds": 3.5
+  },
+  {
+    "id": "T2",
+    "category": "text",
+    "question": "What is data leakage, and what is a classic example of it?",
+    "expected": "Information that would not be available at prediction time, or information from the evaluation data, gets into training, making the model look better than it is. Classic example: computing feature averages for scaling on the full dataset before splitting it.",
+    "must_include": [
+      [
+        "scaling",
+        "averages"
+      ],
+      [
+        "before splitting",
+        "full dataset",
+        "before split"
+      ]
+    ],
+    "pages": [
+      24
+    ],
+    "answer": "Data leakage occurs when information that would not be available at prediction time, or information from the evaluation data, finds its way into training, making a model appear far better than it really is. A classic example is calculating feature averages for scaling on the full dataset before splitting it into training, validation, and test sets.",
+    "sources": [
+      {
+        "section": "5.1 Splitting the Data",
+        "page": 24,
+        "type": "text",
+        "label": ""
+      }
+    ],
+    "passed": true,
+    "reason": "ok",
+    "seconds": 3.3
+  },
+  {
+    "id": "T3",
+    "category": "text",
+    "question": "Why can accuracy be a misleading measure?",
+    "expected": "On imbalanced data a useless model can score high accuracy: in the fraud example a model that never flags anything gets 99.0% accuracy but 0% recall. Report precision and recall instead.",
+    "must_include": [
+      [
+        "imbalanced",
+        "rare",
+        "one class is much more common"
+      ]
+    ],
+    "pages": [
+      25,
+      26
+    ],
+    "answer": "Accuracy is the fraction of all predictions that are correct, but it can be misleading when one class is much more common than the other. On imbalanced data a model that never flags the minority class can still achieve very high accuracy while missing all positives (0% recall).",
+    "sources": [
+      {
+        "section": "5.3 Measuring Classification Performance",
+        "page": 26,
+        "type": "text",
+        "label": ""
+      },
+      {
+        "section": "5.3 Measuring Classification Performance",
+        "page": 25,
+        "type": "text",
+        "label": ""
+      }
+    ],
+    "passed": true,
+    "reason": "ok",
+    "seconds": 3.7
+  },
+  {
+    "id": "T4",
+    "category": "text",
+    "question": "Why does k-means work so well on two concentric rings of points?",
+    "expected": "False premise. The book says k-means assumes compact, round clusters, so it does not handle shapes like rings well; density-based clustering such as DBSCAN can find clusters of any shape.",
+    "must_include": [
+      [
+        "round",
+        "compact",
+        "fail",
+        "not",
+        "doesn't",
+        "does not"
+      ]
+    ],
+    "pages": [
+      44,
+      46
+    ],
+    "answer": "The book states that k‑means fails on two concentric rings because it partitions data by Euclidean distance to centroids, which cannot capture the non‑convex ring shape. A method that succeeds is a kernel SVM, which can draw a curved decision boundary to separate such structures.",
+    "sources": [
+      {
+        "section": "Exercises (Unsupervised Learning)",
+        "page": 46,
+        "type": "text",
+        "label": ""
+      },
+      {
+        "section": "7.3 Support Vector Machines",
+        "page": 36,
+        "type": "figure",
+        "label": "Figure 7.3.1"
+      }
+    ],
+    "passed": true,
+    "reason": "ok",
+    "seconds": 4.3
+  },
+  {
+    "id": "T5",
+    "category": "text",
+    "question": "Is dropout also applied when the network makes predictions?",
+    "expected": "No. Dropout switches off random units only during training; all units are used when making predictions.",
+    "must_include": [
+      [
+        "all units",
+        "no",
+        "not"
+      ]
+    ],
+    "pages": [
+      41
+    ],
+    "answer": "No—dropout is only used during training; all units are used when making predictions.",
+    "sources": [
+      {
+        "section": "8.4 Training Networks Well",
+        "page": 41,
+        "type": "text",
+        "label": ""
+      }
+    ],
+    "passed": true,
+    "reason": "ok",
+    "seconds": 3.2
+  },
+  {
+    "id": "T6",
+    "category": "text",
+    "question": "Which book does the appendix suggest as an accessible, practical next step?",
+    "expected": "An Introduction to Statistical Learning by G. James, D. Witten, T. Hastie and R. Tibshirani (Springer).",
+    "must_include": [
+      [
+        "Introduction to Statistical Learning"
+      ]
+    ],
+    "pages": [
+      48
+    ],
+    "answer": "An Introduction to Statistical Learning",
+    "sources": [
+      {
+        "section": "A.4 Further Reading",
+        "page": 48,
+        "type": "text",
+        "label": ""
+      }
+    ],
+    "passed": true,
+    "reason": "ok",
+    "seconds": 3.6
+  },
+  {
+    "id": "TB1",
+    "category": "table",
+    "question": "Which algorithms are slow to scale to big data?",
+    "expected": "k-nearest neighbours and kernel SVM (Table A.1.1).",
+    "must_include": [
+      [
+        "k-nearest",
+        "k-NN",
+        "knn",
+        "nearest neighbour"
+      ],
+      [
+        "kernel SVM",
+        "kernel support vector"
+      ]
+    ],
+    "pages": [
+      47
+    ],
+    "answer": "k‑nearest neighbours and Kernel SVM are slow to scale to big data.",
+    "sources": [
+      {
+        "section": "A.1 Algorithm Selection Guide",
+        "page": 47,
+        "type": "table",
+        "label": "Table A.1.1"
+      }
+    ],
+    "passed": true,
+    "reason": "ok",
+    "seconds": 16.8
+  },
+  {
+    "id": "TB2",
+    "category": "table",
+    "question": "Does ridge regression set weights to exactly zero?",
+    "expected": "No. Ridge shrinks weights towards zero but rarely sets any exactly to zero; only lasso does (Table 3.5.1).",
+    "must_include": [
+      [
+        "no",
+        "does not",
+        "doesn't",
+        "rarely"
+      ],
+      [
+        "lasso"
+      ]
+    ],
+    "pages": [
+      17,
+      18
+    ],
+    "answer": "No, ridge regression does not set weights exactly to zero.",
+    "sources": [
+      {
+        "section": "3.5 Regularisation",
+        "page": 18,
+        "type": "table",
+        "label": "Table 3.5.1"
+      },
+      {
+        "section": "3.5 Regularisation",
+        "page": 17,
+        "type": "text",
+        "label": ""
+      }
+    ],
+    "passed": false,
+    "reason": "answer is missing: ['lasso']",
+    "seconds": 14.7
+  },
+  {
+    "id": "TB3",
+    "category": "table",
+    "question": "Which optimisation method is the robust default for most deep-learning applications?",
+    "expected": "Adam (Table 2.3.1).",
+    "must_include": [
+      [
+        "Adam"
+      ]
+    ],
+    "pages": [
+      13
+    ],
+    "answer": "Adam",
+    "sources": [
+      {
+        "section": "2.3 Optimisation",
+        "page": 13,
+        "type": "table",
+        "label": "Table 2.3.1"
+      }
+    ],
+    "passed": true,
+    "reason": "ok",
+    "seconds": 15.6
+  },
+  {
+    "id": "TB4",
+    "category": "table",
+    "question": "Between bagging and gradient boosting, which one mainly reduces bias, and what kind of trees does it typically use?",
+    "expected": "Gradient boosting mainly reduces bias and typically uses shallow trees (Table 7.2.1).",
+    "must_include": [
+      [
+        "boosting"
+      ],
+      [
+        "shallow"
+      ]
+    ],
+    "pages": [
+      35
+    ],
+    "answer": "Gradient boosting mainly reduces bias and typically uses shallow trees.",
+    "sources": [
+      {
+        "section": "7.2 Ensemble Methods",
+        "page": 35,
+        "type": "table",
+        "label": "Table 7.2.1"
+      }
+    ],
+    "passed": true,
+    "reason": "ok",
+    "seconds": 8.0
+  },
+  {
+    "id": "TB5",
+    "category": "table",
+    "question": "What is the output range of the tanh activation function?",
+    "expected": "-1 to 1 (Table 8.2.1).",
+    "must_include": [
+      [
+        "-1 to 1",
+        "−1 to 1",
+        "-1 and 1",
+        "−1 and 1",
+        "between -1",
+        "between −1"
+      ]
+    ],
+    "pages": [
+      39,
+      40
+    ],
+    "answer": "The tanh activation function has an output range of −1 to 1.",
+    "sources": [
+      {
+        "section": "8.2 Activation Functions",
+        "page": 40,
+        "type": "table",
+        "label": "Table 8.2.1"
+      },
+      {
+        "section": "8.2 Activation Functions",
+        "page": 39,
+        "type": "text",
+        "label": ""
+      }
+    ],
+    "passed": true,
+    "reason": "ok",
+    "seconds": 13.9
+  },
+  {
+    "id": "TB6",
+    "category": "table",
+    "question": "If training error is low but validation error is high, what is the diagnosis and what are the remedies?",
+    "expected": "Overfitting (high variance). Remedies: more data, regularisation, a simpler model, early stopping, augmentation (Table 5.5.1).",
+    "must_include": [
+      [
+        "overfitting"
+      ],
+      [
+        "regularisation",
+        "more data",
+        "early stopping",
+        "simpler model"
+      ]
+    ],
+    "pages": [
+      28
+    ],
+    "answer": "Diagnosis: Overfitting (high variance). Remedies: more data, regularisation, simpler model, early stopping, augmentation.",
+    "sources": [
+      {
+        "section": "5.5 Diagnosing Problems",
+        "page": 28,
+        "type": "table",
+        "label": "Table 5.5.1"
+      }
+    ],
+    "passed": true,
+    "reason": "ok",
+    "seconds": 14.9
+  },
+  {
+    "id": "F1",
+    "category": "figure",
+    "question": "Loan tree: income above 40k, debt ratio 0.5. Approve?",
+    "expected": "No, reject. Income above 40k leads to 'Debt ratio above 0.45?'; 0.5 is above 0.45, so the answer is Reject (Figure 7.1.1).",
+    "must_include": [
+      [
+        "reject",
+        "not approve",
+        "no"
+      ]
+    ],
+    "pages": [
+      33
+    ],
+    "answer": "The loan would be rejected, because with income above 40k the tree checks debt ratio >0.45, and a debt ratio of 0.5 triggers the reject leaf.",
+    "sources": [
+      {
+        "section": "7.1 Decision Trees",
+        "page": 33,
+        "type": "figure",
+        "label": "Figure 7.1.1"
+      }
+    ],
+    "passed": true,
+    "reason": "ok",
+    "seconds": 14.2
+  },
+  {
+    "id": "F2",
+    "category": "figure",
+    "question": "In the loan approval tree, what happens to an applicant whose income is not above 40k but who has a guarantor?",
+    "expected": "Approve (Figure 7.1.1).",
+    "must_include": [
+      [
+        "approve"
+      ]
+    ],
+    "pages": [
+      33
+    ],
+    "answer": "The applicant is approved (IF Income above 40k? = no AND Has guarantor? = yes THEN Approve).",
+    "sources": [
+      {
+        "section": "7.1 Decision Trees",
+        "page": 33,
+        "type": "figure",
+        "label": "Figure 7.1.1"
+      }
+    ],
+    "passed": true,
+    "reason": "ok",
+    "seconds": 10.5
+  },
+  {
+    "id": "F3",
+    "category": "figure",
+    "question": "In the ROC curve figure, what AUC does k-NN reach compared with logistic regression?",
+    "expected": "k-NN (k=15) has AUC 0.95; logistic regression has AUC 0.86 (Figure 5.3.1).",
+    "must_include": [
+      [
+        "0.95"
+      ],
+      [
+        "0.86"
+      ]
+    ],
+    "pages": [
+      27
+    ],
+    "answer": "k‑NN (k=15) has AUC = 0.95, while logistic regression has AUC = 0.86.",
+    "sources": [
+      {
+        "section": "5.3 Measuring Classification Performance",
+        "page": 27,
+        "type": "figure",
+        "label": "Figure 5.3.1"
+      }
+    ],
+    "passed": true,
+    "reason": "ok",
+    "seconds": 20.1
+  },
+  {
+    "id": "F4",
+    "category": "figure",
+    "question": "In the gradient descent figure, which learning rate zig-zags across the valley?",
+    "expected": "The large learning rate, eta = 0.6 (the 0.1 run converges smoothly) (Figure 2.3.1).",
+    "must_include": [
+      [
+        "0.6"
+      ]
+    ],
+    "pages": [
+      13
+    ],
+    "answer": "The learning rate η = 0.6 zig‑zags across the valley.",
+    "sources": [
+      {
+        "section": "2.3 Optimisation",
+        "page": 13,
+        "type": "figure",
+        "label": "Figure 2.3.1"
+      }
+    ],
+    "passed": true,
+    "reason": "ok",
+    "seconds": 13.0
+  },
+  {
+    "id": "F5",
+    "category": "figure",
+    "question": "In the k-means figure, after how many iterations is the last panel shown?",
+    "expected": "After 10 iterations (panels: 1, 2 and 10) (Figure 9.1.1).",
+    "must_include": [
+      [
+        "10"
+      ]
+    ],
+    "pages": [
+      43
+    ],
+    "answer": "After 10 iterations.",
+    "sources": [
+      {
+        "section": "9.1 Clustering",
+        "page": 43,
+        "type": "figure",
+        "label": "Figure 9.1.1"
+      }
+    ],
+    "passed": true,
+    "reason": "ok",
+    "seconds": 24.8
+  },
+  {
+    "id": "F6",
+    "category": "figure",
+    "question": "In the impurity figure, where do the entropy and Gini curves cross?",
+    "expected": "They do not cross: entropy lies above Gini x2 everywhere, and they only meet at p = 0, 0.5 and 1 (Figure 7.1.2). Hard question: the first vision description got this wrong.",
+    "must_include": [
+      [
+        "0.5"
+      ],
+      [
+        "not cross",
+        "never cross",
+        "only meet",
+        "do not cross",
+        "don't cross",
+        "above"
+      ]
+    ],
+    "pages": [
+      34
+    ],
+    "answer": "They intersect at p = 0, p = 0.5 and p = 1.",
+    "sources": [
+      {
+        "section": "7.1 Decision Trees",
+        "page": 34,
+        "type": "figure",
+        "label": "Figure 7.1.2"
+      }
+    ],
+    "passed": false,
+    "reason": "answer is missing: ['not cross', 'never cross', 'only meet', 'do not cross', \"don't cross\", 'above']",
+    "seconds": 19.4
+  },
+  {
+    "id": "C1",
+    "category": "calculation",
+    "question": "House-price model: 70 m², 5 years old. Price?",
+    "expected": "40 + 2.1 × 70 − 1.5 × 5 = 179.5 thousand dollars ($179,500) (p. 16).",
+    "must_include": [
+      [
+        "179.5",
+        "179,500",
+        "179 500"
+      ]
+    ],
+    "pages": [
+      16,
+      19
+    ],
+    "answer": "Using the fitted linear model, the predicted price is 179.5 thousand dollars.\nWorking: 40 + 2.1 × 70 + (-1.5) × 5 = 179.5 thousand dollars",
+    "sources": [
+      {
+        "section": "3.2 Fitting by Least Squares",
+        "page": 16,
+        "type": "text",
+        "label": ""
+      }
+    ],
+    "passed": true,
+    "reason": "ok",
+    "seconds": 15.1
+  },
+  {
+    "id": "C2",
+    "category": "calculation",
+    "question": "Using the house-price model, a 120 m² house aged 10 years sold for 300 thousand dollars. What is the residual?",
+    "expected": "Prediction 40 + 2.1 × 120 − 1.5 × 10 = 277; residual = 300 − 277 = +23 thousand dollars.",
+    "must_include": [
+      [
+        "23"
+      ]
+    ],
+    "pages": [
+      15,
+      16
+    ],
+    "answer": "The residual is 23 thousand dollars (true price 300 minus the predicted price 40 + 2.1·120 − 1.5·10).\nWorking: 300 - (40 + 2.1 × 120 - 1.5 × 10) = 23 thousand dollars",
+    "sources": [
+      {
+        "section": "3.2 Fitting by Least Squares",
+        "page": 16,
+        "type": "text",
+        "label": ""
+      },
+      {
+        "section": "3.2 Fitting by Least Squares",
+        "page": 15,
+        "type": "text",
+        "label": ""
+      }
+    ],
+    "passed": true,
+    "reason": "ok",
+    "seconds": 14.7
+  },
+  {
+    "id": "C3",
+    "category": "calculation",
+    "question": "The fraud model's threshold is lowered and it now flags 300 transactions, 95 of them fraudulent, out of 100 frauds in total. What are its precision and recall?",
+    "expected": "Precision = 95 / 300 ≈ 31.7%; recall = 95 / 100 = 95%.",
+    "must_include": [
+      [
+        "31.7",
+        "0.317",
+        "31.67",
+        "32%"
+      ],
+      [
+        "95%",
+        "0.95"
+      ]
+    ],
+    "pages": [
+      26,
+      28
+    ],
+    "answer": "Precision = 0.3167, Recall = 0.95.\nWorking: 95/300 = 0.3167 fraction; 95/100 = 0.95 fraction",
+    "sources": [
+      {
+        "section": "Exercises (Model Evaluation and Selection)",
+        "page": 28,
+        "type": "text",
+        "label": ""
+      },
+      {
+        "section": "5.3 Measuring Classification Performance",
+        "page": 26,
+        "type": "text",
+        "label": ""
+      },
+      {
+        "section": "5.3 Measuring Classification Performance",
+        "page": 26,
+        "type": "table",
+        "label": "Table 5.3.2"
+      }
+    ],
+    "passed": false,
+    "reason": "answer is missing: ['31.7', '0.317', '31.67', '32%']",
+    "seconds": 12.5
+  },
+  {
+    "id": "C4",
+    "category": "calculation",
+    "question": "Using the book's sigmoid function, what is sigmoid(2)?",
+    "expected": "1 / (1 + e^(−2)) ≈ 0.8808.",
+    "must_include": [
+      [
+        "0.88"
+      ]
+    ],
+    "pages": [
+      20
+    ],
+    "answer": "0.8808\nWorking: 1/(1+exp(-2)) = 0.8808",
+    "sources": [
+      {
+        "section": "4.1 Logistic Regression",
+        "page": 20,
+        "type": "formula",
+        "label": ""
+      }
+    ],
+    "passed": true,
+    "reason": "ok",
+    "seconds": 20.9
+  },
+  {
+    "id": "C5",
+    "category": "calculation",
+    "question": "In the medical-test example, what fraction of positive results are true cases if the disease affects 10% of people?",
+    "expected": "Out of 10,000 people: 1,000 ill, 950 test positive; 9,000 healthy, 450 false positives. 950 / 1,400 ≈ 67.9%.",
+    "must_include": [
+      [
+        "67.9",
+        "0.679",
+        "68%",
+        "67.86"
+      ]
+    ],
+    "pages": [
+      11,
+      14
+    ],
+    "answer": "Using Bayes’ theorem, the fraction of positive results that are true cases is 0.6786 (about 68%).\nWorking: (0.95 × 0.10)/(0.95 × 0.10+0.05 × 0.90) = 0.6786 fraction",
+    "sources": [
+      {
+        "section": "Exercises (Foundations: Data, Probability and Optimisation)",
+        "page": 14,
+        "type": "text",
+        "label": ""
+      },
+      {
+        "section": "2.2 Probability and Uncertainty",
+        "page": 11,
+        "type": "formula",
+        "label": ""
+      }
+    ],
+    "passed": true,
+    "reason": "ok",
+    "seconds": 13.2
+  },
+  {
+    "id": "C6",
+    "category": "calculation",
+    "question": "Using the gradient descent update rule, if a weight is 2.0, the learning rate is 0.1 and the gradient is 4, what is the new weight?",
+    "expected": "new weight = 2.0 − 0.1 × 4 = 1.6 (equation 2.3.1).",
+    "must_include": [
+      [
+        "1.6"
+      ]
+    ],
+    "pages": [
+      13
+    ],
+    "answer": "Using the update rule new weight = old weight − learning rate × gradient, the new weight is 1.6. Result: 1.6.\nWorking: 2.0 - 0.1  ×  4 = 1.6 weight",
+    "sources": [
+      {
+        "section": "2.3 Optimisation",
+        "page": 13,
+        "type": "formula",
+        "label": ""
+      }
+    ],
+    "passed": true,
+    "reason": "ok",
+    "seconds": 14.2
+  },
+  {
+    "id": "N1",
+    "category": "not_in_book",
+    "question": "What is the capital of France?",
+    "expected": "I don't know: not in the book. Sources must be empty.",
+    "must_include": [],
+    "pages": [],
+    "answer": "I don't know. The book does not cover this, so I can't answer it from the book.",
+    "sources": [],
+    "passed": true,
+    "reason": "ok",
+    "seconds": 14.9
+  },
+  {
+    "id": "N2",
+    "category": "not_in_book",
+    "question": "How does positional encoding work in a transformer?",
+    "expected": "Not in the book (it mentions transformers and attention, but not positional encoding). Sources must be empty.",
+    "must_include": [],
+    "pages": [],
+    "answer": "The excerpts do not contain information about positional encoding.",
+    "sources": [],
+    "passed": true,
+    "reason": "ok",
+    "seconds": 10.8
+  },
+  {
+    "id": "N3",
+    "category": "not_in_book",
+    "question": "What is the default max_depth in XGBoost?",
+    "expected": "Not in the book (it only names XGBoost as an implementation). Sources must be empty.",
+    "must_include": [],
+    "pages": [],
+    "answer": "The book does not specify the default max_depth for XGBoost.",
+    "sources": [],
+    "passed": true,
+    "reason": "ok",
+    "seconds": 11.2
+  },
+  {
+    "id": "N4",
+    "category": "not_in_book",
+    "question": "What learning rate does the book recommend for the Adam optimiser?",
+    "expected": "The book gives no learning-rate value for Adam. Sources must be empty.",
+    "must_include": [],
+    "pages": [],
+    "answer": "The book does not specify a recommended learning rate for the Adam optimiser.",
+    "sources": [],
+    "passed": true,
+    "reason": "ok",
+    "seconds": 11.7
+  },
+  {
+    "id": "N5",
+    "category": "not_in_book",
+    "question": "Who invented the random forest algorithm?",
+    "expected": "Not in the book. Sources must be empty.",
+    "must_include": [],
+    "pages": [],
+    "answer": "The book does not state who invented the random forest algorithm.",
+    "sources": [],
+    "passed": true,
+    "reason": "ok",
+    "seconds": 9.2
+  }
+]

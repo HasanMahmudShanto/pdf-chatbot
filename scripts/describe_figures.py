@@ -27,7 +27,7 @@ OUT = Path("data/figure_descriptions.json")
 
 load_dotenv()                                            # reads GEMINI_API_KEY from .env
 API_KEY = os.getenv("GEMINI_API_KEY")
-MODEL = os.getenv("GEMINI_VISION_MODEL", "gemini-2.5-flash")
+MODEL = os.getenv("GEMINI_VISION_MODEL", "gemini-3.5-flash-lite")
 
 PROMPT = """You are describing one figure from the textbook "Machine Learning Essentials"
 so that a search system can find facts that appear ONLY inside the figure.
